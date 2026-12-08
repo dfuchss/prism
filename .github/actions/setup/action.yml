@@ -46,4 +46,4 @@ runs:
       if: inputs.tauri-cli == 'true'
       uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
       with:
-        tool: tauri-cli@2.12.4
+        tool: tauri-cli@2.13.0
