@@ -13,7 +13,9 @@ scripts/cross-lint.sh                    # clippy for Linux and Windows from a M
 
 ## CI
 
-- `.github/workflows/check.yml` runs `scripts/check.sh` on push to `main` and on pull requests.
-- CI installs Trunk with the checksum-verifying `.github/scripts/install-trunk.sh` (the only place with the Trunk version). The local composite action `.github/actions/setup` (used by `check.yml` and `release.yml` after checkout) sets up the toolchain from `rust-toolchain.toml`, the Rust cache, Trunk and optionally the Tauri CLI (pinned prebuilt via `taiki-e/install-action`).
-- Third-party actions are pinned to commit SHAs; Dependabot updates them weekly. `.github/scripts/version.sh` prints the version from `Cargo.toml`.
+The workflows call the shared Tauri workflows of [dfuchss/actions](https://github.com/dfuchss/actions/wiki/Tauri-Workflows) at `main`.
+
+- `.github/workflows/check.yml` runs `scripts/check.sh` on macOS, Linux and Windows on push to `main` and on pull requests (required checks `check / Check macOS arm64`, `check / Check Linux x86_64`, `check / Check Windows x86_64`), then debug builds for every platform, kept for two weeks under the run's artifacts. Changes to the documentation only skip both.
+- The shared setup action installs the toolchain from `rust-toolchain.toml`, the Rust cache, Trunk and the Tauri CLI (pinned prebuilt via `taiki-e/install-action`).
+- Third-party actions are pinned to commit SHAs; Renovate updates them.
 - `.github/workflows/docs.yml` mirrors `docs/` into the wiki, see [Releasing](Releasing#wiki).

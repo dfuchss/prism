@@ -1,6 +1,6 @@
 # Releasing
 
-Releases are built by `.github/workflows/release.yml` when a tag `v<version>` is pushed; the tag must match the version in the workspace `Cargo.toml`, the only place the version is set (`tauri.conf.json` inherits it and must not set its own). The workflow checks that, runs `scripts/check.sh`, builds unsigned artifacts, writes `SHA256SUMS` and publishes a GitHub Release whose notes are the CHANGELOG section plus `.github/release-install.md`.
+Releases are built by `.github/workflows/release.yml` when a tag `v<version>` is pushed; the tag must match the version in the workspace `Cargo.toml`, the only place the version is set (`tauri.conf.json` inherits it and must not set its own). The workflow (the shared `tauri-build.yml` of [dfuchss/actions](https://github.com/dfuchss/actions/wiki/Tauri-Workflows)) checks that, builds unsigned artifacts, writes `SHA256SUMS` and publishes a GitHub Release whose notes are the CHANGELOG section plus `.github/release-install.md`. It does not run `scripts/check.sh`: the tagged commit has passed the checks on `main`. Running the workflow by hand (`gh workflow run release.yml --ref <branch>`) is a dry run: it builds everything and keeps the artifacts, `SHA256SUMS` and the notes as the run's artifact `release-v<version>` without publishing.
 
 | Artifact | Built on |
 |---|---|
@@ -16,8 +16,8 @@ Notes for the user-visible changes go under `## [Unreleased]` in [`CHANGELOG.md`
 ## Release steps
 
 1. Set `version` in the workspace `Cargo.toml` (`tauri.conf.json` has no version of its own and inherits it) and let `Cargo.lock` follow (`cargo metadata`).
-2. Move the `## [Unreleased]` entries of `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading, leave an empty `## [Unreleased]` above it and update the link references at the bottom (`.github/scripts/release-notes.sh` extracts the section up to the link references).
-3. Run `scripts/check.sh`, commit and push to `main`.
+2. Move the `## [Unreleased]` entries of `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading, leave an empty `## [Unreleased]` above it and update the link references at the bottom (the release workflow extracts the section up to the link references and fails without it).
+3. Run `scripts/check.sh`, commit and push to `main`; wait for the checks on `main`. A dry run of the release workflow on the branch shows the notes before tagging.
 4. Create a signed tag and push it: `git tag -s vX.Y.Z -m "vX.Y.Z"`, `git push origin vX.Y.Z`. The tag triggers the release workflow.
 5. Check the published GitHub Release: artifacts, `SHA256SUMS` and the notes.
 

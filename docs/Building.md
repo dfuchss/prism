@@ -4,7 +4,7 @@ Every platform needs [Rustup](https://rustup.rs/), [Trunk](https://trunkrs.dev/)
 
 ```sh
 rustup toolchain install                 # reads rust-toolchain.toml
-cargo install trunk@0.22.1 tauri-cli@2.12.4 --locked
+cargo install trunk@0.22.2 tauri-cli@2.13.0 --locked
 
 git clone https://github.com/<<REPO>>.git
 cd prism/app/src-tauri
