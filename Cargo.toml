@@ -39,6 +39,8 @@ wiremock = "0.6"
 tauri = "=2.13.0"
 tauri-build = "2.7"
 tauri-plugin-opener = "2.7.3"
+tauri-plugin-self-update = { git = "https://github.com/dfuchss/tauri-self-update", tag = "v0.1.1" }
+tauri-self-update-leptos = { git = "https://github.com/dfuchss/tauri-self-update", tag = "v0.1.1" }
 
 # Smaller release binaries; panic stays unwind.
 [profile.release]

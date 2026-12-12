@@ -12,14 +12,22 @@ mod scope;
 mod settings;
 mod source;
 mod state;
+mod updates;
 
 use state::AppState;
 use tauri::Manager;
 
 /// Builds and runs the Tauri application.
 pub fn run() {
+    // The process may be the swap helper of an update: it has no window and must run first.
+    if let Some(exit_code) =
+        tauri_plugin_self_update::helper::run_if_requested(&updates::identity())
+    {
+        std::process::exit(exit_code);
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .plugin(updates::plugin())
         .setup(|app| {
             let state = if demo::enabled() {
                 demo::setup_window(app)?;
