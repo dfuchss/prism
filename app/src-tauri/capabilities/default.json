@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "The main window: core defaults only. URLs are opened by the allow-listed open_url command, not by the opener plugin from the webview.",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "self-update:default"]
 }

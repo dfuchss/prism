@@ -41,6 +41,7 @@ use protocol::{
     InboxSnapshot,
 };
 use std::time::Duration;
+use tauri_self_update_leptos::provide_update_status;
 
 /// Listens for the backend events, then loads the cached inbox once (the poller's first
 /// refresh may have finished before), and ticks the clock once a second.
@@ -94,6 +95,7 @@ fn App() -> impl IntoView {
     provide_context(Editors::new());
     let clock = Clock::new();
     provide_context(clock);
+    provide_update_status();
     connect(ui, clock);
     // Clicking the active tab keeps the page as it is.
     let tab = Memo::new(move |_| ui.tab.get());

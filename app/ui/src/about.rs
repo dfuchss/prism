@@ -5,6 +5,7 @@ use crate::state::Ui;
 use crate::widgets::Loader;
 use leptos::prelude::*;
 use protocol::{AppInfo, Viewer};
+use tauri_self_update_leptos::{Labels, UpdatesSection};
 
 const REPO: &str = "https://github.com/dfuchss/prism";
 const LINKS: [(&str, &str); 4] = [
@@ -54,6 +55,7 @@ pub(crate) fn About() -> impl IntoView {
             </div>
             <h4>"Application"</h4>
             {move || info.get().map(|i| view! { <Facts info=i/> })}
+            <UpdatesSection labels=Labels::english("PRism")/>
             <h4>"License"</h4>
             <p class="license">{LICENSE}</p>
             <p class="muted">"Built with Tauri and Leptos."</p>

@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- PRism updates itself from GitHub Releases: the About tab shows when a newer version is available and installs it on request; automatic checks can be switched off
+
 ## [0.2.0] - 2026-11-23
 
 ### Added

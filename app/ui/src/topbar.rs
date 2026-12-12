@@ -4,6 +4,7 @@ use crate::api;
 use crate::format::{secs_since, updated};
 use crate::state::{Activity, Clock, Tab, Ui};
 use leptos::prelude::*;
+use tauri_self_update_leptos::{UpdateStatus, use_update_status};
 
 #[component]
 pub(crate) fn TopBar() -> impl IntoView {
@@ -39,10 +40,17 @@ pub(crate) fn TopBar() -> impl IntoView {
 #[component]
 fn TabButton(tab: Tab) -> impl IntoView {
     let ui = expect_context::<Ui>();
+    let update_status = use_update_status();
+    // The About tab tells where the update is.
+    let update_available = move || {
+        tab == Tab::About
+            && update_status.with(|status| status.as_ref().is_some_and(UpdateStatus::has_update))
+    };
     view! {
         <button
             class="tab"
             class:active=move || ui.tab.get() == tab
+            class:update=update_available
             on:click=move |_| ui.tab.set(tab)
         >
             {tab.label()}
