@@ -10,7 +10,7 @@ How to build and check PRism quickly. The details are in the wiki: [Building](ht
 
 ```sh
 rustup toolchain install                 # reads rust-toolchain.toml
-cargo install trunk@0.22.1 tauri-cli@2.12.4 --locked
+cargo install trunk@0.22.2 tauri-cli@2.13.0 --locked
 ```
 
 ## Build and run
