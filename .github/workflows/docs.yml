@@ -13,5 +13,5 @@ permissions:
 
 jobs:
   wiki:
-    uses: dfuchss/actions/.github/workflows/docs.yml@tauri-workflows
+    uses: dfuchss/actions/.github/workflows/docs.yml@main
     secrets: inherit

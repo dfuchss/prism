@@ -12,12 +12,12 @@ permissions:
 
 jobs:
   check:
-    uses: dfuchss/actions/.github/workflows/tauri-check.yml@tauri-workflows
+    uses: dfuchss/actions/.github/workflows/tauri-check.yml@main
 
   debug-builds:
     needs: check
     if: needs.check.outputs.code == 'true'
-    uses: dfuchss/actions/.github/workflows/tauri-build.yml@tauri-workflows
+    uses: dfuchss/actions/.github/workflows/tauri-build.yml@main
     with:
       package: prism
       app-name: PRism
