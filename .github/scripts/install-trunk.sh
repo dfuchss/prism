@@ -51,7 +51,8 @@ fi
 
 mkdir -p "${bin_directory}"
 if [ "${extension}" = zip ]; then
-  unzip -o -q "${archive}" trunk.exe -d "${bin_directory}"
+  # Windows' own bsdtar reads zip archives; Git Bash's GNU tar cannot, and newer runner images lack unzip.
+  /c/Windows/System32/tar.exe -xf "${archive}" -C "${bin_directory}" trunk.exe
 else
   tar -xz -f "${archive}" -C "${bin_directory}" trunk
 fi
