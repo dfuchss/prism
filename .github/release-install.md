@@ -8,7 +8,7 @@
 | Linux, 64-bit ARM (glibc 2.39 or later) | [`prism-linux-aarch64.AppImage`](https://github.com/dfuchss/prism/releases/download/{{tag}}/prism-linux-aarch64.AppImage), or the small [`prism-linux-aarch64`](https://github.com/dfuchss/prism/releases/download/{{tag}}/prism-linux-aarch64) that uses your system's libraries |
 | Windows 10 and 11, 64-bit Intel/AMD | [`prism-windows-x86_64.exe`](https://github.com/dfuchss/prism/releases/download/{{tag}}/prism-windows-x86_64.exe) |
 
-[`SHA256SUMS`](https://github.com/dfuchss/prism/releases/download/{{tag}}/SHA256SUMS) holds the checksums of all files. PRism does not update itself; download a newer release to update.
+[`SHA256SUMS`](https://github.com/dfuchss/prism/releases/download/{{tag}}/SHA256SUMS) holds the checksums of all files. PRism 0.3.0 and newer update themselves from the About tab; older versions need this download once.
 
 ## Install
 
