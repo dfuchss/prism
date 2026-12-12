@@ -3352,7 +3352,7 @@ dependencies = [
 
 [[package]]
 name = "prism"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "prism-github",
  "prism-rules",
@@ -3370,7 +3370,7 @@ dependencies = [
 
 [[package]]
 name = "prism-github"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "prism-rules",
  "protocol",
@@ -3383,7 +3383,7 @@ dependencies = [
 
 [[package]]
 name = "prism-rules"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "protocol",
  "regex",
@@ -3393,7 +3393,7 @@ dependencies = [
 
 [[package]]
 name = "prism-ui"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "js-sys",
  "leptos",
@@ -3449,7 +3449,7 @@ dependencies = [
 
 [[package]]
 name = "protocol"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_json",

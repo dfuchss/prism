@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-12
+
 ### Added
 
 - PRism updates itself from GitHub Releases: the About tab shows when a newer version is available and installs it on request; automatic checks can be switched off
@@ -75,6 +77,7 @@ First release.
 - About tab (and "About PRism" in the macOS menu) with version, platform, config directory, GitHub sign-in status, links and the GPL notice
 - Logo, light and dark theme
 
-[Unreleased]: https://github.com/dfuchss/prism/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/dfuchss/prism/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/dfuchss/prism/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/dfuchss/prism/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/dfuchss/prism/releases/tag/v0.1.0
