@@ -9,7 +9,8 @@ use tauri::plugin::TauriPlugin;
 use tauri_plugin_self_update::{AppIdentity, Builder, GitHubRepo};
 
 /// Environment variable naming a folder with a release to update from instead of GitHub; a
-/// debug build then updates itself, so the whole update can be tried by hand.
+/// debug build then updates itself, so the whole update can be tried by hand. The library
+/// ignores it in release builds unless its feature `dev-release-dir` is on.
 const DEV_RELEASE_DIR_VAR: &str = "PRISM_DEV_RELEASE_DIR";
 
 /// How the app is told apart by the updater: also needed before the app starts, by the swap
