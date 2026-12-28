@@ -8,6 +8,8 @@ Download `prism-windows-x86_64.exe` from the [latest release](https://github.com
 
 The build is not signed, so Windows SmartScreen warns on the first start of a downloaded copy ("Windows protected your PC"). Click **More info**, then **Run anyway**.
 
+To add PRism to the Start menu, click **Install** under **Desktop integration** on the About tab; **Uninstall** removes the entry again.
+
 ## First start
 
 Sign in with the GitHub CLI: `gh auth login`. PRism starts `gh` without a console window. If PRism cannot find `gh`, set `[gh] path` in the Settings tab; see [Settings](Settings#the-gh-path).

@@ -8,6 +8,7 @@
 )]
 
 use crate::config;
+use crate::demo;
 use crate::events;
 use crate::exec::{Job, execute};
 use crate::refresh;
@@ -233,6 +234,7 @@ pub(crate) async fn app_info(app: AppHandle) -> AppInfo {
         config_dir: state.config_dir.display().to_string(),
         auth_source: state.client.auth_source(),
         viewer,
+        demo: demo::enabled(),
     }
 }
 

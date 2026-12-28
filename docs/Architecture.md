@@ -28,6 +28,7 @@ Flow: the poller (`refresh.rs`) fetches the inbox, marks duplicates, stores the 
 | `config.rs` | The files in the config directory: `rules.toml`, `settings.toml`, `audit.jsonl` (rotated to `audit.jsonl.1` at 1 MB), `auto-memo.json`. |
 | `settings.rs` | The `settings.toml` schema. |
 | `menu.rs` | The macOS app menu (About). |
+| `install.rs` | The self-install plugin: the menu entry. |
 | `source.rs` | Where the inbox comes from: the GitHub `Client`, or the demo data. The only place that tells them apart. |
 | `demo.rs` | Demo mode (`PRISM_DEMO=1`, see [Debug options](Debug-Options)): the fictional inbox (`demo/data.rs`), simulated actions, the demo config directory and window. |
 

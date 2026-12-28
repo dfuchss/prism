@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- About tab, "Desktop integration": PRism adds itself to the app menu (Linux) or the Start menu (Windows) and removes itself again, only when you click
+
+### Changed
+
+- Linux: the window's app id (Wayland) and class (X11) are now `org.fuchss.prism`, so the desktop matches the window to the menu entry; adjust window rules or own desktop entries that name `prism`
+
 ## [0.3.1] - 2026-12-28
 
 ### Fixed

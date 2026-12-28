@@ -33,6 +33,10 @@ install -Dm755 prism-linux-x86_64 ~/.local/bin/prism
 prism
 ```
 
+### App menu
+
+To add PRism to your app menu, click **Install** under **Desktop integration** on the About tab; **Uninstall** removes the entry again. This works for the AppImage and the downloaded binary.
+
 ## First start
 
 Sign in with the GitHub CLI: `gh auth login`. If PRism is started from a launcher with a short `PATH`, set `[gh] path` in the Settings tab; see [Settings](Settings#the-gh-path).

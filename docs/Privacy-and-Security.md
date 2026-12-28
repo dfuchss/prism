@@ -18,6 +18,8 @@ PRism keeps four files in its [config directory](Settings#data-locations) and no
 | `audit.jsonl` | The audit log. |
 | `auto-memo.json` | What automatic rules already did. |
 
+Only when you click **Install** on the About tab, PRism also writes a menu entry: on Linux a desktop entry and icons below your data folder, on Windows a Start menu shortcut and a registration below `HKEY_CURRENT_USER`. **Uninstall** removes it.
+
 ## Audit log
 
 Every executed, failed or skipped action, manual or automatic, is appended to `audit.jsonl` with time, rule (empty for manual actions), pull request, action, result and message. The Audit tab shows it. At 1 MB the file is renamed to `audit.jsonl.1` (replacing the previous one) and a new file starts; the Audit tab reads both.
