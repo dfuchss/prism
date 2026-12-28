@@ -7,6 +7,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-28
+
+### Fixed
+
+- macOS: the whole app is signed ad hoc, so macOS should no longer call the download damaged; the first start still needs a confirmation
+
+### Security
+
+- Linux: another program can no longer cut PRism off from D-Bus, which it uses to open links, with a malformed message ([RUSTSEC-2026-0724](https://rustsec.org/advisories/RUSTSEC-2026-0724.html))
+- Updated the cookie library, which has a fix for its encrypted cookies ([GHSA-8wcq-xq25-7fhm](https://github.com/advisories/GHSA-8wcq-xq25-7fhm))
+
 ## [0.3.0] - 2026-12-12
 
 ### Added
@@ -77,7 +88,8 @@ First release.
 - About tab (and "About PRism" in the macOS menu) with version, platform, config directory, GitHub sign-in status, links and the GPL notice
 - Logo, light and dark theme
 
-[Unreleased]: https://github.com/dfuchss/prism/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/dfuchss/prism/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/dfuchss/prism/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/dfuchss/prism/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/dfuchss/prism/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/dfuchss/prism/releases/tag/v0.1.0
