@@ -45,6 +45,8 @@ Download the file for your machine from the [latest release](https://github.com/
 | Linux, aarch64 | `prism-linux-aarch64.AppImage` or `prism-linux-aarch64` | [Linux](https://github.com/dfuchss/prism/wiki/Linux) |
 | Windows 10 and 11, x86_64 | `prism-windows-x86_64.exe` | [Windows](https://github.com/dfuchss/prism/wiki/Windows) |
 
+The About tab also adds PRism to the app menu (Linux) or the Start menu (Windows).
+
 PRism updates itself from the releases (About tab: check, install, switch automatic checks off) when it runs from the downloaded file in a folder you may write to, on macOS from `/Applications` or `~/Applications`; otherwise download a newer release. The changes of every version are in the [changelog](CHANGELOG.md).
 
 ## Documentation

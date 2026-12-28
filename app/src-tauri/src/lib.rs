@@ -5,6 +5,7 @@ mod config;
 mod demo;
 mod events;
 mod exec;
+mod install;
 mod menu;
 mod overrides;
 mod refresh;
@@ -25,9 +26,13 @@ pub fn run() {
     {
         std::process::exit(exit_code);
     }
+    let context = tauri::generate_context!();
+    // Before the first window exists.
+    tauri_plugin_self_install::set_app_id(&context.config().identifier);
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(updates::plugin())
+        .plugin(install::plugin())
         .setup(|app| {
             let state = if demo::enabled() {
                 demo::setup_window(app)?;
@@ -59,6 +64,6 @@ pub fn run() {
             commands::app_info,
             commands::demo_view,
         ])
-        .run(tauri::generate_context!())
+        .run(context)
         .unwrap_or_else(|error| panic!("error while running Prism: {error}"));
 }

@@ -238,8 +238,8 @@ button.save { min-width: 76px; }
 .about dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
 .about dt { color: var(--sub); } .about dd { margin: 0; user-select: text; word-break: break-all; }
 .about .links { display: flex; gap: 8px; flex-wrap: wrap; }
-/* The updates section of the self-update library (its markup uses these class names). */
-.about .updates-title { margin: 18px 0 6px; font-size: 11px; text-transform: uppercase; color: var(--sub); }
+/* The sections of the self-update and self-install libraries (their markup uses these class names). */
+.about .updates-title, .about .install-title { margin: 18px 0 6px; font-size: 11px; text-transform: uppercase; color: var(--sub); }
 .about .form { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 2px 12px; }
 .about .frow { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 14px; align-items: center;
   min-height: 38px; padding: 6px 0; border-bottom: 1px solid var(--line); }
@@ -256,6 +256,7 @@ button.save { min-width: 76px; }
   border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: transform .15s; }
 .about .switch:checked { background: var(--accent); }
 .about .switch:checked::after { transform: translateX(14px); }
-.about .update-state.ready { color: var(--accent); font-weight: 600; }
-.about .update-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.about .install-state { overflow-wrap: anywhere; }
+.about .update-state.ready, .about .install-state.ready { color: var(--accent); font-weight: 600; }
+.about .update-actions, .about .install-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .about .license { font-size: 12px; color: var(--sub); line-height: 1.5; }

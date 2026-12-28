@@ -22,6 +22,8 @@ pub struct AppInfo {
     /// Where the token comes from: `GH_TOKEN`, `GITHUB_TOKEN` or `gh at <path>`.
     pub auth_source: String,
     pub viewer: Viewer,
+    /// Demo mode (`PRISM_DEMO=1`): the UI offers nothing that changes the system.
+    pub demo: bool,
 }
 
 /// The GitHub connection as seen by the About tab.

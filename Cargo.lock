@@ -1547,6 +1547,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "gio-unix"
+version = "0.22.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8e099bbdf44c366ee73046d564b7ffdc8b370b69e2c082a89e49df1b5c85251b"
+dependencies = [
+ "gio",
+ "gio-unix-sys",
+ "glib",
+ "libc",
+]
+
+[[package]]
+name = "gio-unix-sys"
+version = "0.22.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d7ef12a1e976cf8bdb26263fcfd5776bfd820d6dc21ce788127733cda1f50c31"
+dependencies = [
+ "gio-sys",
+ "glib-sys",
+ "gobject-sys",
+ "libc",
+ "system-deps 9.0.1",
+]
+
+[[package]]
 name = "glib"
 version = "0.22.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2691,6 +2716,7 @@ dependencies = [
  "objc2-core-foundation",
  "objc2-foundation",
  "objc2-quartz-core",
+ "objc2-uniform-type-identifiers",
 ]
 
 [[package]]
@@ -2839,6 +2865,16 @@ dependencies = [
  "objc2-foundation",
  "objc2-quartz-core",
  "objc2-user-notifications",
+]
+
+[[package]]
+name = "objc2-uniform-type-identifiers"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7902ac02859fc1f7045f8b598c63f1ae0cc7efeaa06a9bc9f3d9a3c955974fa4"
+dependencies = [
+ "objc2",
+ "objc2-foundation",
 ]
 
 [[package]]
@@ -3169,6 +3205,7 @@ dependencies = [
  "tauri",
  "tauri-build",
  "tauri-plugin-opener",
+ "tauri-plugin-self-install",
  "tauri-plugin-self-update",
  "tempfile",
  "tokio",
@@ -3207,6 +3244,7 @@ dependencies = [
  "protocol",
  "serde",
  "serde-wasm-bindgen",
+ "tauri-self-install-leptos",
  "tauri-self-update-leptos",
  "wasm-bindgen",
  "wasm-bindgen-futures",
@@ -4500,6 +4538,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "tauri-plugin-self-install"
+version = "0.1.0"
+source = "git+https://github.com/dfuchss/tauri-self-install?tag=v0.1.0#bac75c52f8d2135ed09290d89c7709aa05e03850"
+dependencies = [
+ "tauri",
+ "tauri-plugin",
+ "tauri-self-install",
+ "tauri-self-install-protocol",
+]
+
+[[package]]
 name = "tauri-plugin-self-update"
 version = "0.1.2"
 source = "git+https://github.com/dfuchss/tauri-self-update?tag=v0.1.2#796d33244b2d1ec3261898733c24c95072690763"
@@ -4558,6 +4607,49 @@ dependencies = [
  "webview2-com",
  "windows",
  "wry",
+]
+
+[[package]]
+name = "tauri-self-install"
+version = "0.1.0"
+source = "git+https://github.com/dfuchss/tauri-self-install?tag=v0.1.0#bac75c52f8d2135ed09290d89c7709aa05e03850"
+dependencies = [
+ "block2",
+ "gio",
+ "gio-unix",
+ "glib",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "objc2-uniform-type-identifiers",
+ "plist",
+ "tauri-self-install-protocol",
+ "tempfile",
+ "windows",
+ "windows-registry",
+]
+
+[[package]]
+name = "tauri-self-install-leptos"
+version = "0.1.0"
+source = "git+https://github.com/dfuchss/tauri-self-install?tag=v0.1.0#bac75c52f8d2135ed09290d89c7709aa05e03850"
+dependencies = [
+ "js-sys",
+ "leptos",
+ "serde",
+ "serde-wasm-bindgen",
+ "tauri-self-install-protocol",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
+name = "tauri-self-install-protocol"
+version = "0.1.0"
+source = "git+https://github.com/dfuchss/tauri-self-install?tag=v0.1.0#bac75c52f8d2135ed09290d89c7709aa05e03850"
+dependencies = [
+ "serde",
 ]
 
 [[package]]
@@ -5538,6 +5630,17 @@ checksum = "6e2e40844ac143cdb44aead537bbf727de9b044e107a0f1220392177d15b0f26"
 dependencies = [
  "windows-core",
  "windows-link 0.2.1",
+]
+
+[[package]]
+name = "windows-registry"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "02752bf7fbdcce7f2a27a742f798510f3e5ad88dbe84871e5168e2120c3d5720"
+dependencies = [
+ "windows-link 0.2.1",
+ "windows-result",
+ "windows-strings",
 ]
 
 [[package]]

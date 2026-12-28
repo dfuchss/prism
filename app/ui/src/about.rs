@@ -5,6 +5,7 @@ use crate::state::Ui;
 use crate::widgets::Loader;
 use leptos::prelude::*;
 use protocol::{AppInfo, Viewer};
+use tauri_self_install_leptos::{Labels as InstallLabels, SelfInstallSection};
 use tauri_self_update_leptos::{Labels, UpdatesSection};
 
 const REPO: &str = "https://github.com/dfuchss/prism";
@@ -56,6 +57,10 @@ pub(crate) fn About() -> impl IntoView {
             <h4>"Application"</h4>
             {move || info.get().map(|i| view! { <Facts info=i/> })}
             <UpdatesSection labels=Labels::english("PRism")/>
+            // Not in demo mode, which leaves the system alone.
+            <Show when=move || info.with(|info| info.as_ref().is_some_and(|i| !i.demo))>
+                <SelfInstallSection labels=InstallLabels::english("PRism")/>
+            </Show>
             <h4>"License"</h4>
             <p class="license">{LICENSE}</p>
             <p class="muted">"Built with Tauri and Leptos."</p>

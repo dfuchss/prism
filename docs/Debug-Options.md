@@ -1,6 +1,6 @@
 # Debug options
 
-A development and debug option: `PRISM_DEMO=1` starts PRism with a fictional inbox (owners `acme`, `example-org`, `octo-labs`; viewer `demo-user`) instead of GitHub. No token, `gh` or network is used, and the real config directory is never read or written. Actions are simulated locally (about 300 ms each; merging `acme/api-gateway#88` always fails) and change the demo inbox like real ones; the audit log goes to the demo config directory.
+A development and debug option: `PRISM_DEMO=1` starts PRism with a fictional inbox (owners `acme`, `example-org`, `octo-labs`; viewer `demo-user`) instead of GitHub. No token, `gh` or network is used, and the real config directory is never read or written. Actions are simulated locally (about 300 ms each; merging `acme/api-gateway#88` always fails) and change the demo inbox like real ones; the audit log goes to the demo config directory. The About tab leaves out the Desktop integration section.
 
 | Variable | Meaning (only read with `PRISM_DEMO=1`) |
 |---|---|
