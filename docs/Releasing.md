@@ -27,4 +27,4 @@ The Linux bundle config is `tauri.linux.conf.json` (AppImage only); the plain bi
 
 ## Wiki
 
-The pages of this wiki live in `docs/` of the repository; `.github/workflows/docs.yml` mirrors them into the wiki on every push to `main` that changes `docs/`. Edit them there, not in the wiki: the next run replaces the wiki's content. Links to the repository use the placeholder `<<REPO>>`, which the workflow replaces with the repository name. The workflow needs the repository secret `PAT_TOKEN` (a personal access token that can push to the wiki), and the wiki must be initialised once by creating a first page in the GitHub UI.
+The pages of this wiki live in `docs/` of the repository; `.github/workflows/docs.yml` mirrors them into the wiki on every push to `main` that changes `docs/`. Edit them there, not in the wiki: the next run replaces the wiki's content. Links to the repository use the placeholder `<<REPO>>`, which the workflow replaces with the repository name. The workflow needs the repository secret `PAT` (a personal access token that can push to the wiki), and the wiki must be initialised once by creating a first page in the GitHub UI.
